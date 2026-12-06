@@ -94,6 +94,48 @@
   --vermelho-line:#6B2C29;
   color-scheme: dark;
 }
+/* ============ Tema natalino (opcional, alternável pelo usuário) ============ */
+:root[data-xmas="1"]{
+  --brand:#1C6B46;
+  --brand-ink:#0A2117;
+  --brand-soft:#FBF1DE;
+  --accent:#C23B3B;
+  --accent-soft:#FBE3DE;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"])[data-xmas="1"]{
+    --brand:#3FA76B;
+    --brand-ink:#0A2117;
+    --brand-soft:#172E24;
+    --accent:#E0744B;
+    --accent-soft:#33201a;
+  }
+}
+:root[data-theme="dark"][data-xmas="1"]{
+  --brand:#3FA76B;
+  --brand-ink:#0A2117;
+  --brand-soft:#172E24;
+  --accent:#E0744B;
+  --accent-soft:#33201a;
+}
+.xmas-garland{display:none;}
+:root[data-xmas="1"] .xmas-garland{display:flex;}
+.xmas-garland{
+  align-items:center;justify-content:space-between;gap:3px;
+  padding:0 2px 10px;margin-bottom:6px;
+}
+.xmas-garland span{
+  width:7px;height:7px;border-radius:50%;flex:none;
+  box-shadow:0 0 5px 1px currentColor;
+}
+.xmas-garland span:nth-child(5n+1){color:#E35252;}
+.xmas-garland span:nth-child(5n+2){color:#E8B23D;}
+.xmas-garland span:nth-child(5n+3){color:#4FC988;}
+.xmas-garland span:nth-child(5n+4){color:#5FA8E0;}
+.xmas-garland span:nth-child(5n+5){color:#E8B23D;}
+.xmas-sprig{display:none;flex:none;color:#4FC988;}
+:root[data-xmas="1"] .xmas-sprig{display:block;}
+.xmas-sprig .berry{color:#E35252;}
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
 body{
@@ -320,8 +362,14 @@ table.data-table{width:100%;border-collapse:collapse;font-size:13.5px;}
 .helper-banner svg{width:16px;height:16px;flex:none;vertical-align:-3px;}
 :root[data-theme="dark"] .helper-banner, @media (prefers-color-scheme:dark){ .helper-banner{color:var(--ink);} }
 
-.center-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
-.auth-card{max-width:400px;width:100%;text-align:center;padding:40px 32px;}
+.center-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;}
+.auth-card{max-width:400px;width:100%;text-align:center;padding:40px 32px;position:relative;z-index:1;}
+.xmas-snow{display:none;}
+:root[data-xmas="1"] .xmas-snow{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
+.xmas-snow i{position:absolute;top:-8%;display:block;border-radius:50%;background:#fff;opacity:.6;animation-name:xmas-fall;animation-timing-function:linear;animation-iteration-count:infinite;}
+:root[data-theme="dark"] .xmas-snow i{opacity:.3;}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .xmas-snow i{opacity:.3;} }
+@keyframes xmas-fall{ from{ transform:translateY(-10vh) translateX(0); } to{ transform:translateY(112vh) translateX(18px); } }
 .auth-logo{width:56px;height:56px;border-radius:15px;background:linear-gradient(155deg,var(--brand),#0a3b37);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-head);font-weight:700;font-size:22px;margin:0 auto 18px;}
 .logo-auth-light{display:block;}
 .logo-auth-dark{display:none;}
@@ -478,7 +526,8 @@ var ICON = {
   edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2 2 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
   arrowLeft:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>',
   eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg>',
-  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11A8 8 0 1 0 19 15.5"/><path d="M20 5.5V11h-5.5"/></svg>'
+  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11A8 8 0 1 0 19 15.5"/><path d="M20 5.5V11h-5.5"/></svg>',
+  snow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M4.5 7l15 10M19.5 7l-15 10"/><path d="M12 2.5 9.8 4.7M12 2.5l2.2 2.2M12 21.5l-2.2-2.2M12 21.5l2.2-2.2"/><path d="M4.5 7 7 6.4M4.5 7l.6 2.6M19.5 7l-2.5-.6M19.5 7l-.6 2.6M4.5 17l2.5.6M4.5 17l.6-2.6M19.5 17l-2.5.6M19.5 17l-.6-2.6"/></svg>'
 };
 
 window.APP = {
@@ -516,6 +565,30 @@ var TOKEN_KEY = 'cvUberToken';
 function getToken(){ return localStorage.getItem(TOKEN_KEY) || ''; }
 function setToken(t){ if(t) localStorage.setItem(TOKEN_KEY, t); }
 function clearToken(){ localStorage.removeItem(TOKEN_KEY); }
+
+var XMAS_KEY = 'cvUberXmas';
+function isXmasOn(){ var v = localStorage.getItem(XMAS_KEY); return v===null ? true : v==='1'; }
+function setXmasOn(on){
+  localStorage.setItem(XMAS_KEY, on?'1':'0');
+  document.documentElement.setAttribute('data-xmas', on?'1':'0');
+}
+document.documentElement.setAttribute('data-xmas', isXmasOn()?'1':'0');
+function xmasGarlandHtml(count){
+  var html = '<div class="xmas-garland">';
+  for(var i=0;i<(count||12);i++){ html += '<span></span>'; }
+  return html+'</div>';
+}
+function xmasSnowHtml(){
+  var n = 14, html = '<div class="xmas-snow">';
+  for(var i=0;i<n;i++){
+    var left = Math.round(Math.random()*1000)/10;
+    var size = 3 + (i%4)*2;
+    var dur = 10 + (i%6)*3;
+    var delay = -(Math.random()*dur).toFixed(1);
+    html += '<i style="left:'+left+'%;width:'+size+'px;height:'+size+'px;animation-duration:'+dur+'s;animation-delay:'+delay+'s;"></i>';
+  }
+  return html+'</div>';
+}
 
 function colorForId(id){
   var palette = ['#0F5C56','#C98A2C','#1F7A4D','#7A4FB2','#2E6FA7','#B23A34','#0B7285'];
@@ -794,11 +867,12 @@ window.DATA = {
   resolveProfiles:resolveProfiles,
   getMinhasVisitas:getMinhasVisitas, getVisita:getVisita, criarVisita:criarVisita, atualizarVisita:atualizarVisita,
   getTodasVisitas:getTodasVisitas, invalidateAdminCache:invalidateAdminCache,
-  aprovarVisita:aprovarVisita, reprovarVisita:reprovarVisita, marcarPagamento:marcarPagamento, desfazerAprovacao:desfazerAprovacao,
+  aprovarVisita:aprovarVisita, reprovarVisita:reprovarVisita, desfazerAprovacao:desfazerAprovacao,
   getNotificacoes:getNotificacoes, getContagemNotificacoes:getContagemNotificacoes,
   marcarNotificacaoLida:marcarNotificacaoLida, marcarTodasNotificacoesLidas:marcarTodasNotificacoesLidas,
   fetchComprovanteBlobUrl:fetchComprovanteBlobUrl,
-  getDownloadsCap:function(){ return null; }
+  getDownloadsCap:function(){ return null; },
+  isXmasOn:isXmasOn, setXmasOn:setXmasOn, xmasGarlandHtml:xmasGarlandHtml, xmasSnowHtml:xmasSnowHtml
 };
 })();
 
@@ -869,6 +943,7 @@ function openSheet(items){
     if(h==='__logout'){ confirmLogout(); }
     else if(h==='__trocar-senha'){ openTrocarSenhaModal(); }
     else if(h==='__trocar-foto'){ openTrocarFotoModal(); }
+    else if(h==='__toggle-xmas'){ D.setXmasOn(!D.isXmasOn()); renderApp(); }
     else { navigate('#/'+h); }
   });
   document.body.appendChild(ov);
@@ -1023,6 +1098,7 @@ function renderSidebar(activeHash){
     return '<button class="nav-link'+(active?' active':'')+'" data-nav="'+it.hash+'">'+U.ICON[it.icon]+'<span>'+it.label+'</span></button>';
   }
   var html = '<div class="sidebar">'+
+    D.xmasGarlandHtml()+
     '<div class="brand" style="justify-content:space-between;">'+
       '<div style="display:flex;align-items:center;gap:10px;"><img src="'+window.LOGO_MARK_WHITE_URL+'" alt="Logo" style="height:30px;width:auto;display:block;"><div class="brand-name">Controle de Visitas<small>&amp; Uber</small></div></div>'+
       '<button class="bell-btn" data-notif-bell="1" style="color:#DCEDE9;">'+U.ICON.bell+'<span class="bell-dot notif-badge hide">0</span></button>'+
@@ -1035,6 +1111,7 @@ function renderSidebar(activeHash){
     '<div><div class="who-name">'+U.esc(S.me.name||'Você')+'</div><div class="who-role">'+(S.role==='admin'?'Administrador(a)':'Colaborador(a)')+'</div></div></div>'+
     '<button class="nav-link" data-trocar-foto="1" style="margin-top:2px;">'+U.ICON.edit+'<span>Alterar foto</span></button>'+
     '<button class="nav-link" data-trocar-senha="1" style="margin-top:2px;">'+U.ICON.edit+'<span>Trocar senha</span></button>'+
+    '<button class="nav-link" data-toggle-xmas="1">'+U.ICON.snow+'<span>'+(D.isXmasOn()?'Desligar tema natalino':'Ligar tema natalino')+'</span></button>'+
     '<button class="nav-link" data-logout="1">'+U.ICON.x+'<span>Sair</span></button>'+
     '</div></div>';
   return html;
@@ -1239,7 +1316,7 @@ function skeletonBlock(){
 
 /* ---------- páginas fatais / de acesso ---------- */
 function screenFatal(){
-  return '<div class="center-screen"><div class="card auth-card">'+
+  return '<div class="center-screen">'+D.xmasSnowHtml()+'<div class="card auth-card">'+
     '<img class="logo-auth-light" src="'+window.LOGO_FULL_URL+'" alt="Logo" style="max-width:200px;width:80%;height:auto;margin:0 auto 22px;">'+
     '<img class="logo-auth-dark" src="'+window.LOGO_FULL_WHITE_URL+'" alt="Logo" style="max-width:200px;width:80%;height:auto;margin:0 auto 22px;">'+
     '<h2 style="margin:0 0 8px;">Não foi possível iniciar</h2>'+
@@ -1248,7 +1325,8 @@ function screenFatal(){
     '</div></div>';
 }
 function screenSetup(){
-  return '<div class="center-screen"><div class="card auth-card">'+
+  return '<div class="center-screen">'+D.xmasSnowHtml()+'<div class="card auth-card">'+
+    D.xmasGarlandHtml()+
     '<img class="logo-auth-light" src="'+window.LOGO_FULL_URL+'" alt="Logo" style="max-width:200px;width:80%;height:auto;margin:0 auto 22px;">'+
     '<img class="logo-auth-dark" src="'+window.LOGO_FULL_WHITE_URL+'" alt="Logo" style="max-width:200px;width:80%;height:auto;margin:0 auto 22px;">'+
     '<h2 style="margin:0 0 8px;">Configuração inicial</h2>'+
@@ -1261,7 +1339,8 @@ function screenSetup(){
     '</div></div>';
 }
 function screenLogin(){
-  return '<div class="center-screen"><div class="card auth-card">'+
+  return '<div class="center-screen">'+D.xmasSnowHtml()+'<div class="card auth-card">'+
+    D.xmasGarlandHtml()+
     '<img class="logo-auth-light" src="'+window.LOGO_FULL_URL+'" alt="Logo" style="max-width:200px;width:80%;height:auto;margin:0 auto 22px;">'+
     '<img class="logo-auth-dark" src="'+window.LOGO_FULL_WHITE_URL+'" alt="Logo" style="max-width:200px;width:80%;height:auto;margin:0 auto 22px;">'+
     '<h2 style="margin:0 0 8px;">Controle de Visitas & Uber</h2>'+
@@ -1274,7 +1353,7 @@ function screenLogin(){
     '</div></div>';
 }
 function screenDisabled(){
-  return '<div class="center-screen"><div class="card auth-card">'+
+  return '<div class="center-screen">'+D.xmasSnowHtml()+'<div class="card auth-card">'+
     '<div class="auth-logo" style="background:linear-gradient(155deg,var(--vermelho),#7a2521)">!</div>'+
     '<h2 style="margin:0 0 8px;">Acesso desativado</h2>'+
     '<p class="text-soft" style="font-size:13.5px;margin-bottom:18px;">Seu acesso ao Controle de Visitas foi desativado. Fale com um administrador se isso for um engano.</p>'+
@@ -1349,11 +1428,14 @@ async function renderApp(){
   if(trocarFotoBtn) trocarFotoBtn.onclick = openTrocarFotoModal;
   var trocarBtn = root.querySelector('[data-trocar-senha]');
   if(trocarBtn) trocarBtn.onclick = openTrocarSenhaModal;
+  var toggleXmasBtn = root.querySelector('[data-toggle-xmas]');
+  if(toggleXmasBtn) toggleXmasBtn.onclick = function(){ D.setXmasOn(!D.isXmasOn()); renderApp(); };
   var accountBtn = root.querySelector('[data-account-menu]');
   if(accountBtn) accountBtn.onclick = function(){
     openSheet([
       {hash:'__trocar-foto', label:'Alterar foto', icon:'edit'},
       {hash:'__trocar-senha', label:'Trocar senha', icon:'edit'},
+      {hash:'__toggle-xmas', label:(D.isXmasOn()?'Desligar tema natalino':'Ligar tema natalino'), icon:'snow'},
       {hash:'__logout', label:'Sair', icon:'x'}
     ]);
   };
@@ -1407,16 +1489,10 @@ function visitRowHtml(v, extra){
   var metaParts = [U.fmtDate(v.dataVisita)];
   if(extra.colaboradorNome) metaParts.push(extra.colaboradorNome);
   if(v.projetoNome) metaParts.push(v.projetoNome);
-  var pagamentoBadge = '';
-  if(v.status==='aprovado'){
-    pagamentoBadge = v.pago ?
-      '<span class="badge badge-ativo" style="margin-left:6px;">Pago</span>' :
-      '<span class="badge badge-aguardando" style="margin-left:6px;">A pagar</span>';
-  }
   return '<div class="visit-row" data-open-visita="'+v.colaboradorId+'|'+v.id+'">'+
     '<div class="vr-main"><div class="vr-cliente">'+esc(v.clienteNome||'—')+'</div><div class="vr-meta">'+esc(metaParts.join(' · '))+'</div></div>'+
     '<div class="vr-total mono">R$ '+U.fmtBRL(v.total)+'</div>'+
-    SH.statusBadge(v.status)+pagamentoBadge+
+    SH.statusBadge(v.status)+
   '</div>';
 }
 function bindCommon(container){
@@ -1851,26 +1927,6 @@ async function pageVisitaDetalhe(container, parts){
       '</span></div>';
   }).join('');
 
-  var pagamentoHtml = '';
-  if(v.status==='aprovado'){
-    pagamentoHtml = '<div class="card" style="padding:20px 22px;margin-bottom:16px;">'+
-      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">'+
-        '<div><h3 style="margin:0 0 4px;font-size:15px;">Pagamento</h3>'+
-          (v.pago ?
-            '<p class="text-soft" style="font-size:13px;margin:0;">Pago em '+U.fmtDateTime(v.pagoEm)+(v.pagoPorNome?' por '+esc(v.pagoPorNome):'')+'.</p>' :
-            '<p class="text-soft" style="font-size:13px;margin:0;">Aguardando pagamento pelo financeiro.</p>')+
-        '</div>'+
-        (v.pago ? '<span class="badge badge-aprovado">'+U.ICON.check+' Pago</span>' : '<span class="badge badge-aguardando">Aguardando pagamento</span>')+
-      '</div>'+
-      (v.pagamentoComprovanteUrl ? '<div style="margin-top:14px;"><button class="btn btn-secondary btn-sm" data-view-pagamento-comprovante="1">'+U.ICON.eye+' Ver comprovante de pagamento</button></div>' : '')+
-      (S.role==='admin' ? '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">'+
-        (v.pago ?
-          '<button class="btn btn-secondary btn-sm" data-act="desmarcar-pago">Desmarcar pagamento</button>' :
-          '<button class="btn btn-approve btn-sm" data-act="marcar-pago">'+U.ICON.check+' Marcar como pago</button>')+
-      '</div>' : '')+
-    '</div>';
-  }
-
   container.innerHTML =
     '<button class="btn btn-ghost btn-sm" data-nav-btn="'+backHash+'" style="margin-bottom:14px;">'+U.ICON.arrowLeft+' Voltar</button>'+
     '<div class="page-head"><div><h1>'+esc(v.clienteNome||'Visita')+'</h1><p>'+U.fmtDate(v.dataVisita)+(v.projetoNome?' · '+esc(v.projetoNome):'')+'</p></div>'+
@@ -1888,7 +1944,6 @@ async function pageVisitaDetalhe(container, parts){
     '</div>'+
     (v.status==='reprovado' ? '<div class="helper-banner" style="background:var(--vermelho-bg);border-color:var(--vermelho-line);color:var(--vermelho);"><strong>Motivo da reprovação:</strong> '+esc(v.motivoReprovacao||'Não informado')+'</div>' : '')+
     (v.status==='aprovado' ? '<p class="text-soft" style="font-size:13px;">Aprovada por '+esc(aprovadorNome)+' em '+U.fmtDateTime(v.aprovadoEm)+'.</p>' : '')+
-    pagamentoHtml+
     '<div style="display:flex;gap:10px;flex-wrap:wrap;">'+
       (S.role!=='admin' && uid===S.uid && v.status==='reprovado' ? '<button class="btn btn-primary" data-act="corrigir">'+U.ICON.edit+' Corrigir prestação</button>' : '')+
       (S.role==='admin' && v.status==='aguardando' ? '<button class="btn btn-approve" data-act="aprovar">'+U.ICON.check+' Aprovar</button><button class="btn btn-danger" data-act="reprovar">'+U.ICON.x+' Reprovar</button>' : '')+
@@ -1933,32 +1988,11 @@ async function pageVisitaDetalhe(container, parts){
       }
     });
   };
-  var viewPagBtn = container.querySelector('[data-view-pagamento-comprovante]');
-  if(viewPagBtn) viewPagBtn.onclick = function(){
-    SH.viewAttachmentLarge({url:v.pagamentoComprovanteUrl, name:v.pagamentoComprovanteNome, type:v.pagamentoComprovanteTipo});
-  };
-  var marcarPagoBtn = container.querySelector('[data-act="marcar-pago"]');
-  if(marcarPagoBtn) marcarPagoBtn.onclick = function(){
-    openMarcarPagoModal(uid, id, function(){ navigate('#/visita/'+uid+'/'+id); });
-  };
-  var desmarcarPagoBtn = container.querySelector('[data-act="desmarcar-pago"]');
-  if(desmarcarPagoBtn) desmarcarPagoBtn.onclick = function(){
-    SH.confirmDialog({
-      title:'Desmarcar pagamento?',
-      sub:'A prestação voltará a aparecer como aguardando pagamento para o(a) colaborador(a).',
-      confirmLabel:'Desmarcar',
-      danger:true,
-      onConfirm: async function(){
-        try{ await D.marcarPagamento(uid,id,{pago:false}); SH.closeOverlays(); SH.toast('Pagamento desmarcado.'); navigate('#/visita/'+uid+'/'+id); }
-        catch(e){ SH.toast(friendlyDbError(e), true); }
-      }
-    });
-  };
   var desfazerBtn = container.querySelector('[data-act="desfazer-aprovacao"]');
   if(desfazerBtn) desfazerBtn.onclick = function(){
     SH.confirmDialog({
       title:'Desfazer aprovação?',
-      sub:'A prestação volta para "aguardando aprovação" e o(a) colaborador(a) será avisado(a). Se já estava marcada como paga, o pagamento também será desfeito.',
+      sub:'A prestação volta para "aguardando aprovação" e o(a) colaborador(a) será avisado(a).',
       confirmLabel:'Desfazer aprovação',
       danger:true,
       onConfirm: async function(){
@@ -1967,60 +2001,6 @@ async function pageVisitaDetalhe(container, parts){
       }
     });
   };
-}
-
-function openMarcarPagoModal(uid, id, onDone){
-  var state = {att:null};
-  function bodyHtml(){
-    var isImg = state.att && state.att.type && state.att.type.indexOf('image')===0;
-    return '<h3>Marcar como pago</h3>'+
-      '<p class="modal-sub">Opcionalmente anexe o comprovante do pagamento (transferência, PIX, etc).</p>'+
-      (state.att ?
-        '<div class="upload-preview" style="margin-bottom:16px;">'+
-          (isImg ? '<img src="'+state.att.dataUrl+'" alt="">' : '<div class="up-icon">'+U.ICON.file+'</div>')+
-          '<div class="up-info"><div class="up-name">'+esc(state.att.name)+'</div><div class="up-size">'+U.humanSize(state.att.size)+'</div></div>'+
-          '<button class="btn btn-ghost btn-sm" type="button" data-act="remove-att">'+U.ICON.trash+'</button>'+
-        '</div>' :
-        '<div class="upload-box" data-act="upload" style="margin-bottom:16px;">'+U.ICON.gallery+
-          '<div class="u-title">Anexar comprovante (opcional)</div>'+
-          '<div class="u-sub">Foto ou PDF do comprovante</div>'+
-        '</div>')+
-      '<input type="file" id="pg-file" accept="image/*,application/pdf" style="display:none">'+
-      '<div class="modal-actions"><button class="btn btn-secondary" data-act="cancel">Cancelar</button><button class="btn btn-approve" data-act="save">Marcar como pago</button></div>';
-  }
-  function mount(ov){
-    ov.querySelector('[data-act="cancel"]').onclick = SH.closeOverlays;
-    var uploadBox = ov.querySelector('[data-act="upload"]');
-    var fileInput = ov.querySelector('#pg-file');
-    if(uploadBox) uploadBox.onclick = function(){ fileInput.click(); };
-    if(fileInput) fileInput.onchange = async function(){
-      var f = fileInput.files[0];
-      if(!f) return;
-      try{ state.att = await SH.fileToAttachment(f); rerender(); }
-      catch(err){ SH.toast(err.message || 'Não foi possível processar o arquivo.', true); }
-    };
-    var rmBtn = ov.querySelector('[data-act="remove-att"]');
-    if(rmBtn) rmBtn.onclick = function(){ state.att = null; rerender(); };
-    var saveBtn = ov.querySelector('[data-act="save"]');
-    saveBtn.onclick = async function(){
-      saveBtn.disabled = true;
-      var payload = {pago:true};
-      if(state.att){ payload.comprovanteBase64 = state.att.base64; payload.comprovanteMime = state.att.type; payload.comprovanteNome = state.att.name; }
-      try{
-        await D.marcarPagamento(uid, id, payload);
-        SH.closeOverlays();
-        SH.toast('Prestação marcada como paga.');
-        onDone();
-      }catch(e){ SH.toast(friendlyDbError(e), true); saveBtn.disabled = false; }
-    };
-  }
-  function rerender(){
-    var ov = document.getElementById('active-modal');
-    if(!ov) return;
-    ov.querySelector('.modal').innerHTML = bodyHtml();
-    mount(ov);
-  }
-  SH.openModal(bodyHtml(), mount);
 }
 
 window.PAGES_HELPERS = {friendlyDbError:friendlyDbError, statCard:statCard, emptyState:emptyState, visitRowHtml:visitRowHtml,
@@ -2049,8 +2029,7 @@ async function pageAdminDashboard(container){
   var aprovadasMes = doMes.filter(function(v){ return v.status==='aprovado'; }).length;
   var reprovadasMes = doMes.filter(function(v){ return v.status==='reprovado'; }).length;
   var pendentes = all.filter(function(v){ return v.status==='aguardando'; }).sort(function(a,b){ return (a.dataVisita||'').localeCompare(b.dataVisita||''); });
-  var aguardandoPagamento = all.filter(function(v){ return v.status==='aprovado' && !v.pago; }).sort(function(a,b){ return (a.dataVisita||'').localeCompare(b.dataVisita||''); });
-  var ids = Array.from(new Set(pendentes.concat(aguardandoPagamento).map(function(v){ return v.colaboradorId; })));
+  var ids = Array.from(new Set(pendentes.map(function(v){ return v.colaboradorId; })));
   var profiles = await D.resolveProfiles(ids);
 
   function tableSection(title, list, emptyTitle, emptyText){
@@ -2076,12 +2055,10 @@ async function pageAdminDashboard(container){
       H.statCard('Visitas no mês', doMes.length)+
       H.statCard('Total de gastos', 'R$ '+U.fmtBRL(totalGasto))+
       H.statCard('Pendentes', pendentes.length)+
-      H.statCard('Aguardando pagamento', aguardandoPagamento.length)+
       H.statCard('Aprovadas no mês', aprovadasMes)+
       H.statCard('Reprovadas no mês', reprovadasMes)+
     '</div>'+
-    tableSection('Prestações pendentes de aprovação', pendentes, 'Tudo em dia', 'Não há prestações aguardando aprovação no momento.')+
-    tableSection('Aprovadas aguardando pagamento', aguardandoPagamento, 'Tudo pago', 'Não há prestações aprovadas aguardando pagamento.');
+    tableSection('Prestações pendentes de aprovação', pendentes, 'Tudo em dia', 'Não há prestações aguardando aprovação no momento.');
   H.bindCommon(container);
 }
 
