@@ -148,6 +148,96 @@
 .auth-card .xmas-lights{margin:-30px -22px 14px;}
 
 /* --- faixa "Boas festas" com Papai Noel --- */
+/* ============ Guia "instale o app" (popup com passo a passo animado) ============ */
+.modal.ig-modal{max-width:430px;padding:22px 22px 18px;}
+.ig-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.ig-head img{width:46px;height:46px;border-radius:12px;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.18);}
+.ig-head h3{margin:0;font-size:17.5px;line-height:1.25;}
+.ig-head p{margin:2px 0 0;font-size:13px;color:var(--ink-soft);}
+.ig-x{margin-left:auto;align-self:flex-start;border:none;background:none;color:var(--ink-faint);cursor:pointer;padding:4px;border-radius:8px;}
+.ig-x svg{width:18px;height:18px;}
+.ig-tabs{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;}
+.ig-tab{flex:1;border:none;background:none;padding:8px 6px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;}
+.ig-tab.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12);}
+.ig-tab svg{width:15px;height:15px;}
+.ig-stage{display:flex;justify-content:center;margin:16px 0 10px;}
+.ig-phone{width:172px;height:318px;border-radius:30px;background:#16181a;padding:7px;box-shadow:0 10px 28px rgba(0,0,0,.28);position:relative;flex:none;}
+.ig-screen{position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:#F3F5F4;color:#1d2321;font:500 8.5px/1.3 -apple-system,system-ui,sans-serif;}
+.ig-island{position:absolute;top:6px;left:50%;width:46px;height:13px;margin-left:-23px;background:#0d0e0f;border-radius:10px;z-index:9;}
+.ig-andcam{position:absolute;top:7px;left:50%;width:9px;height:9px;margin-left:-4.5px;background:#0d0e0f;border-radius:50%;z-index:9;}
+.ig-page{position:absolute;inset:0;padding:26px 10px 0;}
+.ig-page .p-head{height:30px;border-radius:9px;background:#0B211F;color:#dfeee9;display:flex;align-items:center;padding:0 9px;font-weight:700;letter-spacing:.5px;font-size:10px;}
+.ig-page .p-card{height:34px;border-radius:9px;background:#fff;border:1px solid #e3e8e6;margin-top:7px;}
+.ig-page .p-card.red{background:linear-gradient(115deg,#9E1C1C,#D32F2F);border:none;}
+.ig-page .p-row{display:flex;gap:6px;}
+.ig-page .p-row .p-card{flex:1;}
+.ig-dim{position:absolute;inset:0;background:rgba(0,0,0,.28);z-index:4;}
+/* barra do Safari (iOS) */
+.ig-sbar{position:absolute;left:7px;right:7px;bottom:12px;height:30px;border-radius:16px;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;gap:6px;padding:0 6px;z-index:3;}
+.ig-sbar .addr{flex:1;height:20px;border-radius:10px;background:#eef1f0;display:flex;align-items:center;justify-content:center;font-size:7.5px;color:#333;white-space:nowrap;overflow:hidden;}
+.ig-round{width:20px;height:20px;border-radius:50%;background:#eef1f0;display:flex;align-items:center;justify-content:center;flex:none;font-weight:800;font-size:9px;color:#222;}
+.ig-round svg{width:11px;height:11px;}
+/* barra do Chrome (Android) */
+.ig-cbar{position:absolute;left:0;right:0;top:20px;height:30px;background:#fff;display:flex;align-items:center;gap:5px;padding:0 7px;z-index:3;border-bottom:1px solid #e5e5e5;}
+.ig-cbar .addr{flex:1;height:20px;border-radius:10px;background:#eef1f0;display:flex;align-items:center;padding-left:7px;font-size:7.5px;color:#333;white-space:nowrap;overflow:hidden;}
+.ig-dots{width:16px;height:20px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#333;border-radius:8px;}
+/* menus e janelas dentro do celular */
+.ig-pop{position:absolute;background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:6;overflow:hidden;}
+.ig-pop .it{display:flex;align-items:center;gap:6px;padding:6px 9px;border-bottom:1px solid #eee;font-size:8px;white-space:nowrap;}
+.ig-pop .it:last-child{border-bottom:none;}
+.ig-pop .it svg{width:11px;height:11px;flex:none;}
+.ig-sheet{position:absolute;left:0;right:0;bottom:0;height:62%;background:#f2f2f6;border-radius:16px 16px 0 0;z-index:6;padding:8px 8px 0;box-shadow:0 -4px 16px rgba(0,0,0,.18);}
+.ig-sheet .grab{width:28px;height:3px;border-radius:2px;background:#c7c7cc;margin:0 auto 7px;}
+.ig-sheet .apps{display:flex;gap:7px;margin-bottom:8px;}
+.ig-sheet .apps span{width:24px;height:24px;border-radius:7px;background:#d9dde3;}
+.ig-sheet .apps span:nth-child(1){background:#34C759;}.ig-sheet .apps span:nth-child(2){background:#0A84FF;}.ig-sheet .apps span:nth-child(3){background:#FF9F0A;}
+.ig-sheet .list{background:#fff;border-radius:10px;overflow:hidden;}
+.ig-dialog{position:absolute;left:8px;right:8px;top:24px;background:#fff;border-radius:14px;z-index:6;padding:8px 9px 10px;box-shadow:0 6px 20px rgba(0,0,0,.25);}
+.ig-dialog .dh{display:flex;justify-content:space-between;align-items:center;font-size:8px;margin-bottom:8px;}
+.ig-dialog .dh b{font-size:8.5px;}
+.ig-dialog .dh .ok{color:#0A84FF;font-weight:700;padding:3px 6px;border-radius:8px;}
+.ig-dialog .app{display:flex;align-items:center;gap:7px;padding:6px;background:#f2f2f6;border-radius:9px;}
+.ig-dialog .app img{width:26px;height:26px;border-radius:7px;}
+.ig-dialog .tog{display:flex;justify-content:space-between;align-items:center;margin-top:7px;padding:5px 6px;background:#f2f2f6;border-radius:9px;}
+.ig-switch{width:22px;height:13px;border-radius:7px;background:#34C759;position:relative;}
+.ig-switch::after{content:"";position:absolute;right:1.5px;top:1.5px;width:10px;height:10px;border-radius:50%;background:#fff;}
+.ig-adialog{position:absolute;left:14px;right:14px;top:96px;background:#fff;border-radius:16px;z-index:6;padding:12px 11px 9px;box-shadow:0 6px 24px rgba(0,0,0,.3);}
+.ig-adialog .ttl{font-size:10px;font-weight:700;margin-bottom:8px;}
+.ig-adialog .app{display:flex;align-items:center;gap:7px;margin-bottom:10px;}
+.ig-adialog .app img{width:26px;height:26px;border-radius:50%;}
+.ig-adialog .acts{display:flex;justify-content:flex-end;gap:10px;font-size:8.5px;font-weight:700;color:#1a73e8;}
+.ig-adialog .acts span{padding:4px 7px;border-radius:12px;}
+/* tela inicial */
+.ig-home{position:absolute;inset:0;background:linear-gradient(160deg,#2a5d8f,#6b3f8f 60%,#b0506e);padding:34px 13px 0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:46px;gap:2px 9px;}
+.ig-home i{display:block;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.35);margin:0 auto;}
+.ig-home .me{display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;font-size:6.5px;font-weight:600;font-style:normal;white-space:nowrap;}
+.ig-home .me img{width:28px;height:28px;border-radius:8px;animation:ig-bounce 1.2s ease-in-out infinite;box-shadow:0 3px 8px rgba(0,0,0,.35);}
+@keyframes ig-bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+/* destaque animado: anel pulsando + toque */
+.ig-hl{position:relative;z-index:7;}
+.ig-hl::before{content:"";position:absolute;inset:-4px;border-radius:12px;border:2px solid #E53935;animation:ig-ring 1.3s ease-out infinite;pointer-events:none;}
+.ig-hl::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:rgba(229,57,53,.45);animation:ig-tap 1.3s ease-in-out infinite;pointer-events:none;}
+.ig-round.ig-hl::before,.ig-dots.ig-hl::before{border-radius:50%;}
+.ig-pop .it.ig-hl{background:#FDECEA;font-weight:700;}
+.ig-pop .it.ig-hl::before{inset:1px;border-radius:6px;}
+@keyframes ig-ring{0%{transform:scale(.9);opacity:1;}100%{transform:scale(1.35);opacity:0;}}
+@keyframes ig-tap{0%,100%{transform:scale(.4);opacity:0;}40%{transform:scale(1);opacity:1;}70%{transform:scale(.8);opacity:.6;}}
+/* texto do passo */
+.ig-step{display:flex;gap:10px;align-items:flex-start;min-height:88px;}
+.ig-num{width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none;}
+.ig-step .ig-tt{display:block;font-size:14.5px;font-weight:700;margin-bottom:2px;color:var(--ink);}
+.ig-step span b{color:var(--ink);}
+.ig-step span{font-size:13px;color:var(--ink-soft);line-height:1.45;}
+.ig-nav{display:flex;align-items:center;justify-content:space-between;margin:8px 0 4px;}
+.ig-arrow{border:1px solid var(--line);background:var(--surface);border-radius:10px;width:36px;height:32px;cursor:pointer;color:var(--ink);font-size:16px;}
+.ig-arrow:disabled{opacity:.35;cursor:default;}
+.ig-pips{display:flex;gap:6px;}
+.ig-pips i{width:7px;height:7px;border-radius:50%;background:var(--line-strong);cursor:pointer;}
+.ig-pips i.on{background:var(--brand);width:18px;border-radius:4px;}
+.ig-note{font-size:12px;color:var(--ink-faint);margin:6px 0 0;line-height:1.45;}
+.ig-quick{margin:12px 0 2px;padding:10px 12px;border-radius:12px;background:var(--brand-soft,#e6f2ee);font-size:13px;display:flex;align-items:center;gap:10px;justify-content:space-between;}
+.ig-foot{display:flex;gap:8px;justify-content:space-between;margin-top:14px;flex-wrap:wrap;}
+.ig-foot .btn{flex:1;justify-content:center;}
 /* --- aviso "instale o app" --- */
 .install-hint{display:flex;align-items:center;gap:12px;max-width:1180px;width:calc(100% - 72px);margin:14px auto 0;padding:12px 14px;border-radius:14px;background:var(--surface,#fff);border:1px solid var(--line);box-shadow:var(--shadow-1,0 1px 3px rgba(0,0,0,.08));}
 .install-hint img{width:42px;height:42px;border-radius:10px;flex:none;}
@@ -596,6 +686,7 @@ var ICON = {
   arrowLeft:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>',
   eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg>',
   refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11A8 8 0 1 0 19 15.5"/><path d="M20 5.5V11h-5.5"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
   snow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M4.5 7l15 10M19.5 7l-15 10"/><path d="M12 2.5 9.8 4.7M12 2.5l2.2 2.2M12 21.5l-2.2-2.2M12 21.5l2.2-2.2"/><path d="M4.5 7 7 6.4M4.5 7l.6 2.6M19.5 7l-2.5-.6M19.5 7l-.6 2.6M4.5 17l2.5.6M4.5 17l.6-2.6M19.5 17l-2.5.6M19.5 17l-.6-2.6"/></svg>'
 };
 
@@ -1053,7 +1144,7 @@ function openSheet(items){
   var ov = document.createElement('div');
   ov.className = 'sheet-overlay';
   ov.id = 'active-modal';
-  var itemsHtml = items.map(function(it){
+  var itemsHtml = items.filter(Boolean).map(function(it){
     return '<div class="sheet-item" data-sheet-nav="'+U.esc(it.hash)+'">'+U.ICON[it.icon]+'<span>'+U.esc(it.label)+'</span></div>';
   }).join('');
   ov.innerHTML = '<div class="sheet"><div class="sheet-handle"></div>'+itemsHtml+'</div>';
@@ -1066,6 +1157,7 @@ function openSheet(items){
     if(h==='__logout'){ confirmLogout(); }
     else if(h==='__trocar-senha'){ openTrocarSenhaModal(); }
     else if(h==='__trocar-foto'){ openTrocarFotoModal(); }
+    else if(h==='__install-guide'){ openInstallGuide(); }
     else if(h==='__toggle-xmas'){ D.setXmasOn(!D.isXmasOn()); renderApp(); }
     else { navigate('#/'+h); }
   });
@@ -1234,6 +1326,7 @@ function renderSidebar(activeHash){
     '<div><div class="who-name">'+U.esc(S.me.name||'Você')+'</div><div class="who-role">'+(S.role==='admin'?'Administrador(a)':'Colaborador(a)')+'</div></div></div>'+
     '<button class="nav-link" data-trocar-foto="1" style="margin-top:2px;">'+U.ICON.edit+'<span>Alterar foto</span></button>'+
     '<button class="nav-link" data-trocar-senha="1" style="margin-top:2px;">'+U.ICON.edit+'<span>Trocar senha</span></button>'+
+    (isStandaloneApp() ? '' : '<button class="nav-link" data-install-guide="1">'+U.ICON.phone+'<span>Instalar no celular</span></button>')+
     '<button class="nav-link" data-toggle-xmas="1">'+U.ICON.snow+'<span>'+(D.isXmasOn()?'Desligar tema natalino':'Ligar tema natalino')+'</span></button>'+
     '<button class="nav-link" data-logout="1">'+U.ICON.x+'<span>Sair</span></button>'+
     '</div></div>';
@@ -1526,26 +1619,163 @@ window.addEventListener('beforeinstallprompt', function(e){
   e.preventDefault(); deferredInstallPrompt = e;
   if(document.querySelector('.app-shell')) renderApp();
 });
-window.addEventListener('appinstalled', function(){ deferredInstallPrompt = null; try{ localStorage.setItem('cvUberInstallHint','off'); }catch(_){} });
+window.addEventListener('appinstalled', function(){ deferredInstallPrompt = null; igMarkDone(); closeOverlays(); });
 function isStandaloneApp(){
   return window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
 }
 function isIOSDevice(){
   return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 }
-function installHintHtml(){
-  if(isStandaloneApp()) return '';
-  try{ if(localStorage.getItem('cvUberInstallHint') === 'off') return ''; }catch(_){}
-  var shareIcon = '<svg class="ih-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
-  var body;
-  if(isIOSDevice()){
-    body = '<strong>Instale o app no seu iPhone</strong>Toque em '+shareIcon+' <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.';
-  } else if(deferredInstallPrompt){
-    body = '<strong>Instale o app no seu celular</strong>Fica na tela inicial e abre em tela cheia. <button class="btn btn-primary btn-sm" data-install-go="1" style="margin-top:8px;">Instalar app</button>';
-  } else {
-    return '';
+function isAndroidDevice(){ return /android/i.test(navigator.userAgent); }
+function isPhoneBrowser(){ return isIOSDevice() || isAndroidDevice() || (window.matchMedia && window.matchMedia('(pointer:coarse)').matches && window.innerWidth < 900); }
+function igLS(k, v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(_){ return null; } }
+function igMarkDone(){ igLS('cvUberInstallGuide', 'done'); }
+function igSnooze(days){ igLS('cvUberInstallSnooze', String(Date.now() + days*86400000)); }
+function igShouldAutoOpen(){
+  if(isStandaloneApp() || !isPhoneBrowser()) return false;
+  if(igLS('cvUberInstallGuide') === 'done') return false;
+  var until = parseInt(igLS('cvUberInstallSnooze')||'0', 10);
+  return !(until && Date.now() < until);
+}
+
+var IG_SVG = {
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>',
+  plusbox:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
+  install:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6M9.5 11.5 12 14l2.5-2.5"/></svg>',
+  apple:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.8zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>',
+  android:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.2 9h9.6c.7 0 1.2.5 1.2 1.2v6.6c0 .7-.5 1.2-1.2 1.2H16v2.6a1.2 1.2 0 1 1-2.4 0V18h-3.2v2.6a1.2 1.2 0 1 1-2.4 0V18h-.8c-.7 0-1.2-.5-1.2-1.2v-6.6C6 9.5 6.5 9 7.2 9zM4.2 9.2c.7 0 1.2.5 1.2 1.2v5a1.2 1.2 0 1 1-2.4 0v-5c0-.7.5-1.2 1.2-1.2zm15.6 0c.7 0 1.2.5 1.2 1.2v5a1.2 1.2 0 1 1-2.4 0v-5c0-.7.5-1.2 1.2-1.2zM8.6 3.4 7.7 2a.3.3 0 0 1 .5-.3l1 1.5A6.6 6.6 0 0 1 12 2.6c1 0 2 .2 2.8.6l1-1.5a.3.3 0 0 1 .5.3l-.9 1.4A5.4 5.4 0 0 1 18 8H6a5.4 5.4 0 0 1 2.6-4.6zM9.5 6a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2zm5 0a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2z"/></svg>'
+};
+var IG_HOST = location.host || 'ubertag.up.railway.app';
+
+function igPage(){
+  return '<div class="ig-page"><div class="p-head">TAG.</div><div class="p-card red"></div><div class="p-row"><div class="p-card"></div><div class="p-card"></div></div><div class="p-row"><div class="p-card"></div><div class="p-card"></div></div><div class="p-card"></div></div>';
+}
+function igHome(){
+  var h = '<div class="ig-home">';
+  for(var i=0;i<6;i++) h += '<i></i>';
+  h += '<i class="me"><img src="/icons/icon-192.png" alt="">Visitas TAG</i>';
+  for(var j=0;j<5;j++) h += '<i></i>';
+  return h+'</div>';
+}
+function igSafariBar(hl){
+  return '<div class="ig-sbar">'+
+    '<div class="ig-round">‹</div>'+
+    '<div class="addr'+(hl==='addr'?' ig-hl':'')+'">'+U.esc(IG_HOST)+'</div>'+
+    '<div class="ig-round'+(hl==='dots'?' ig-hl':'')+'">•••</div></div>';
+}
+function igChromeBar(hl){
+  return '<div class="ig-cbar"><div class="addr'+(hl==='addr'?' ig-hl':'')+'">'+U.esc(IG_HOST)+'</div>'+
+    '<div class="ig-dots'+(hl==='dots'?' ig-hl':'')+'">⋮</div></div>';
+}
+var IG_STEPS = {
+  ios: [
+    { t:'Abra o app no Safari', d:'Entre em <b>'+U.esc(IG_HOST)+'</b> pelo Safari, o navegador da bússola azul.',
+      scr:function(){ return igPage()+igSafariBar('addr'); } },
+    { t:'Toque nos três pontinhos', d:'Fica na barra de baixo, à direita do endereço. Se o seu Safari mostrar direto o botão <b>Compartilhar</b> (quadrado com seta), pode tocar nele.',
+      scr:function(){ return igPage()+igSafariBar('dots'); } },
+    { t:'Toque em Compartilhar', d:'No menu que abrir, escolha <b>Compartilhar</b>.',
+      scr:function(){ return igPage()+'<div class="ig-dim"></div>'+igSafariBar('')+
+        '<div class="ig-pop" style="right:9px;bottom:48px;width:118px;">'+
+          '<div class="it ig-hl">'+IG_SVG.share+'Compartilhar</div><div class="it">☆ Favoritos</div><div class="it">⧉ Abas</div><div class="it">↻ Recarregar</div></div>'; } },
+    { t:'Adicionar à Tela de Início', d:'Role a lista para baixo e toque em <b>Adicionar à Tela de Início</b>. Se não aparecer, toque em <b>Ver mais</b>.',
+      scr:function(){ return igPage()+'<div class="ig-dim"></div><div class="ig-sheet"><div class="grab"></div><div class="apps"><span></span><span></span><span></span><span></span></div>'+
+        '<div class="list"><div class="ig-pop" style="position:static;box-shadow:none;border-radius:0;">'+
+          '<div class="it">⧉ Copiar</div><div class="it">☆ Adicionar aos Favoritos</div><div class="it ig-hl">'+IG_SVG.plusbox+'Adicionar à Tela de Início</div><div class="it">⋯ Ver mais</div></div></div></div>'; } },
+    { t:'Confirme em Adicionar', d:'Deixe <b>Abrir como app web</b> ligado e toque em <b>Adicionar</b>, no canto de cima.',
+      scr:function(){ return igPage()+'<div class="ig-dim"></div><div class="ig-dialog"><div class="dh"><span style="color:#0A84FF">Cancelar</span><b>Adicionar</b><span class="ok ig-hl">Adicionar</span></div>'+
+        '<div class="app"><img src="/icons/icon-192.png" alt=""><div><b>Visitas TAG</b><br><span style="color:#888">'+U.esc(IG_HOST)+'</span></div></div>'+
+        '<div class="tog">Abrir como app web<span class="ig-switch"></span></div></div>'; } },
+    { t:'Pronto!', d:'O ícone <b>Visitas TAG</b> aparece na sua tela inicial. Abra por ele e faça login uma vez.',
+      scr:function(){ return igHome(); } }
+  ],
+  android: [
+    { t:'Abra o app no Chrome', d:'Entre em <b>'+U.esc(IG_HOST)+'</b> pelo Google Chrome.',
+      scr:function(){ return igChromeBar('addr')+'<div style="position:absolute;inset:50px 0 0;">'+igPage()+'</div>'; } },
+    { t:'Toque nos três pontinhos ⋮', d:'Ficam no canto de cima, à direita do endereço.',
+      scr:function(){ return igChromeBar('dots')+'<div style="position:absolute;inset:50px 0 0;">'+igPage()+'</div>'; } },
+    { t:'Toque em Instalar app', d:'No menu, escolha <b>Instalar app</b>. Em alguns celulares aparece como <b>Adicionar à tela inicial</b>.',
+      scr:function(){ return igChromeBar('')+'<div style="position:absolute;inset:50px 0 0;">'+igPage()+'</div><div class="ig-dim"></div>'+
+        '<div class="ig-pop" style="right:6px;top:26px;width:122px;"><div class="it">＋ Nova guia</div><div class="it">☆ Favoritos</div><div class="it">↓ Downloads</div>'+
+        '<div class="it ig-hl">'+IG_SVG.install+'Instalar app</div><div class="it">⚙ Configurações</div></div>'; } },
+    { t:'Confirme em Instalar', d:'Na janelinha que aparecer, toque em <b>Instalar</b>.',
+      scr:function(){ return igChromeBar('')+'<div style="position:absolute;inset:50px 0 0;">'+igPage()+'</div><div class="ig-dim"></div>'+
+        '<div class="ig-adialog"><div class="ttl">Instalar app</div><div class="app"><img src="/icons/icon-192.png" alt=""><div><b>Visitas TAG</b><br><span style="color:#888">'+U.esc(IG_HOST)+'</span></div></div>'+
+        '<div class="acts"><span style="color:#555">Cancelar</span><span class="ig-hl">Instalar</span></div></div>'; } },
+    { t:'Pronto!', d:'O ícone <b>Visitas TAG</b> aparece na tela inicial e na lista de apps. Abra por ele e faça login uma vez.',
+      scr:function(){ return igHome(); } }
+  ]
+};
+
+function openInstallGuide(opts){
+  opts = opts || {};
+  var st = { os: isAndroidDevice() ? 'android' : 'ios', step: 0, timer: null };
+  function stop(){ if(st.timer){ clearInterval(st.timer); st.timer = null; } }
+  function play(){ stop(); st.timer = setInterval(function(){ var n = IG_STEPS[st.os].length; st.step = (st.step+1) % n; paint(); }, 3600); }
+  function paint(){
+    var ov = document.getElementById('active-modal');
+    if(!ov){ stop(); return; }
+    var steps = IG_STEPS[st.os], s = steps[st.step];
+    ov.querySelector('[data-ig-tab="ios"]').classList.toggle('on', st.os==='ios');
+    ov.querySelector('[data-ig-tab="android"]').classList.toggle('on', st.os==='android');
+    ov.querySelector('.ig-screen').innerHTML = (st.os==='ios'?'<div class="ig-island"></div>':'<div class="ig-andcam"></div>')+s.scr();
+    ov.querySelector('.ig-step').innerHTML = '<div class="ig-num">'+(st.step+1)+'</div><div><span class="ig-tt">'+s.t+'</span><span>'+s.d+'</span></div>';
+    ov.querySelector('.ig-pips').innerHTML = steps.map(function(_, i){ return '<i data-ig-go="'+i+'" class="'+(i===st.step?'on':'')+'"></i>'; }).join('');
+    ov.querySelector('[data-ig-prev]').disabled = st.step===0;
+    ov.querySelector('[data-ig-next]').disabled = st.step===steps.length-1;
+    var quick = ov.querySelector('.ig-quick');
+    quick.style.display = (st.os==='android' && deferredInstallPrompt) ? 'flex' : 'none';
+    ov.querySelector('.ig-note').innerHTML = st.os==='ios'
+      ? 'No iPhone precisa ser pelo <b>Safari</b>. Se o link abriu dentro do WhatsApp ou Instagram, toque em "Abrir no Safari" antes.'
+      : 'Se não aparecer "Instalar app", confira se está no <b>Chrome</b>. Se o link abriu dentro do WhatsApp ou Instagram, abra no Chrome antes.';
   }
-  return '<div class="install-hint"><img src="/icons/icon-192.png" alt=""><div class="ih-text">'+body+'</div>'+
+  var html =
+    '<div class="ig-head"><img src="/icons/icon-192.png" alt=""><div><h3>Tenha o Visitas TAG no seu celular</h3><p>Siga o passo a passo, leva menos de 1 minuto.</p></div>'+
+      '<button class="ig-x" data-ig-close="1" aria-label="Fechar">'+U.ICON.x+'</button></div>'+
+    '<div class="ig-tabs"><button class="ig-tab" data-ig-tab="ios">'+IG_SVG.apple+'iPhone</button><button class="ig-tab" data-ig-tab="android">'+IG_SVG.android+'Android</button></div>'+
+    '<div class="ig-quick"><span>Seu celular permite instalar com um toque.</span><button class="btn btn-primary btn-sm" data-ig-install="1">Instalar agora</button></div>'+
+    '<div class="ig-stage"><div class="ig-phone"><div class="ig-screen"></div></div></div>'+
+    '<div class="ig-step"></div>'+
+    '<div class="ig-nav"><button class="ig-arrow" data-ig-prev="1" aria-label="Passo anterior">‹</button><div class="ig-pips"></div><button class="ig-arrow" data-ig-next="1" aria-label="Próximo passo">›</button></div>'+
+    '<p class="ig-note"></p>'+
+    (opts.auto
+      ? '<div class="ig-foot"><button class="btn btn-ghost" data-ig-later="1">Agora não</button><button class="btn btn-primary" data-ig-done="1">Já instalei</button></div>'
+      : '<div class="ig-foot"><button class="btn btn-primary" data-ig-close="1">Entendi</button></div>');
+  openModal(html, function(ov){
+    ov.querySelector('.modal').classList.add('ig-modal');
+    ov.addEventListener('click', function(e){
+      var t;
+      if((t = e.target.closest('[data-ig-tab]'))){ st.os = t.getAttribute('data-ig-tab'); st.step = 0; paint(); play(); return; }
+      if((t = e.target.closest('[data-ig-go]'))){ st.step = +t.getAttribute('data-ig-go'); paint(); stop(); return; }
+      if(e.target.closest('[data-ig-prev]')){ st.step = Math.max(0, st.step-1); paint(); stop(); return; }
+      if(e.target.closest('[data-ig-next]')){ st.step = Math.min(IG_STEPS[st.os].length-1, st.step+1); paint(); stop(); return; }
+      if(e.target.closest('[data-ig-install]')){
+        if(!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(function(r){ deferredInstallPrompt = null; if(r && r.outcome==='accepted'){ igMarkDone(); stop(); closeOverlays(); } else paint(); });
+        return;
+      }
+      if(e.target.closest('[data-ig-later]')){ igSnooze(3); stop(); closeOverlays(); renderApp(); return; }
+      if(e.target.closest('[data-ig-done]')){ igMarkDone(); stop(); closeOverlays(); renderApp(); return; }
+      if(e.target.closest('[data-ig-close]')){ if(opts.auto) igSnooze(3); stop(); closeOverlays(); if(opts.auto) renderApp(); return; }
+    });
+    paint(); play();
+  });
+}
+var igAutoChecked = false;
+function maybeAutoOpenInstallGuide(){
+  if(igAutoChecked) return;
+  igAutoChecked = true;
+  if(!igShouldAutoOpen()) return;
+  setTimeout(function(){
+    if(document.getElementById('active-modal') || !document.querySelector('.app-shell')) return;
+    openInstallGuide({ auto:true });
+  }, 1200);
+}
+function installHintHtml(){
+  if(isStandaloneApp() || !isPhoneBrowser()) return '';
+  if(igLS('cvUberInstallGuide') === 'done' || igLS('cvUberInstallHint') === 'off') return '';
+  return '<div class="install-hint"><img src="/icons/icon-192.png" alt=""><div class="ih-text"><strong>Tenha o Visitas TAG no seu celular</strong>'+
+    'Instale em menos de 1 minuto. <button class="btn btn-primary btn-sm" data-install-open="1" style="margin-top:8px;">Ver passo a passo</button></div>'+
     '<button class="ih-close" data-install-dismiss="1" aria-label="Fechar aviso">'+U.ICON.x+'</button></div>';
 }
 async function renderApp(){
@@ -1591,13 +1821,17 @@ async function renderApp(){
   if(toggleXmasBtn) toggleXmasBtn.onclick = function(){ D.setXmasOn(!D.isXmasOn()); renderApp(); };
   var ihClose = root.querySelector('[data-install-dismiss]');
   if(ihClose) ihClose.onclick = function(){ try{ localStorage.setItem('cvUberInstallHint','off'); }catch(_){} var el = root.querySelector('.install-hint'); if(el) el.remove(); };
-  var ihGo = root.querySelector('[data-install-go]');
-  if(ihGo) ihGo.onclick = function(){ if(!deferredInstallPrompt) return; deferredInstallPrompt.prompt(); deferredInstallPrompt.userChoice.then(function(){ deferredInstallPrompt = null; renderApp(); }); };
+  var ihOpen = root.querySelector('[data-install-open]');
+  if(ihOpen) ihOpen.onclick = function(){ openInstallGuide(); };
+  var guideBtn = root.querySelector('[data-install-guide]');
+  if(guideBtn) guideBtn.onclick = function(){ openInstallGuide(); };
+  maybeAutoOpenInstallGuide();
   var accountBtn = root.querySelector('[data-account-menu]');
   if(accountBtn) accountBtn.onclick = function(){
     openSheet([
       {hash:'__trocar-foto', label:'Alterar foto', icon:'edit'},
       {hash:'__trocar-senha', label:'Trocar senha', icon:'edit'},
+      (isStandaloneApp() ? null : {hash:'__install-guide', label:'Instalar no celular', icon:'phone'}),
       {hash:'__toggle-xmas', label:(D.isXmasOn()?'Desligar tema natalino':'Ligar tema natalino'), icon:'snow'},
       {hash:'__logout', label:'Sair', icon:'x'}
     ]);
