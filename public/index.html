@@ -245,6 +245,20 @@
 .aviso-preview div{flex:1;min-width:0;font-size:13px;line-height:1.35;}
 .aviso-preview b{display:block;font-size:13px;}
 .aviso-preview small{font-size:11px;color:var(--ink-faint);}
+.pp-hero{display:flex;justify-content:center;margin:2px 0 8px;}
+.pp-bell{position:relative;width:64px;height:64px;border-radius:20px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.15);}
+.pp-bell svg{width:32px;height:32px;transform-origin:50% 10%;animation:pp-ring 2.4s ease-in-out infinite;}
+.pp-bell i{position:absolute;top:-5px;right:-5px;width:18px;height:18px;border-radius:50%;background:#E53935;border:3px solid var(--surface);}
+@keyframes pp-ring{0%,55%,100%{transform:rotate(0);}60%{transform:rotate(16deg);}68%{transform:rotate(-14deg);}76%{transform:rotate(10deg);}84%{transform:rotate(-6deg);}92%{transform:rotate(2deg);}}
+.pp-demo{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:16px;background:var(--paper);border:1px solid var(--line);margin:4px 0 12px;animation:pp-drop .6s .3s ease-out both;}
+.pp-demo img{width:34px;height:34px;border-radius:8px;flex:none;}
+.pp-demo div{flex:1;min-width:0;font-size:13px;line-height:1.35;}
+.pp-demo b{display:block;}
+.pp-demo small{font-size:11px;color:var(--ink-faint);}
+@keyframes pp-drop{from{opacity:0;transform:translateY(-14px);}to{opacity:1;transform:none;}}
+.pp-list{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-direction:column;gap:8px;}
+.pp-list li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.4;}
+.pp-list svg{width:16px;height:16px;flex:none;color:var(--brand);margin-top:2px;}
 /* --- aviso "instale o app" --- */
 .install-hint{display:flex;align-items:center;gap:12px;max-width:1180px;width:calc(100% - 72px);margin:14px auto 0;padding:12px 14px;border-radius:14px;background:var(--surface,#fff);border:1px solid var(--line);box-shadow:var(--shadow-1,0 1px 3px rgba(0,0,0,.08));}
 .install-hint img{width:42px;height:42px;border-radius:10px;flex:none;}
@@ -1658,6 +1672,7 @@ async function refreshPushStatus(){
     }catch(_){ pushStatus = 'off'; }
   }
   if(before !== pushStatus) paintPushUi();
+  maybeAutoOpenPushPrompt();
 }
 function pushNavLabel(){
   return pushStatus==='on' ? 'Notificações ativadas' : 'Ativar notificações';
@@ -1673,6 +1688,37 @@ function pushHintHtml(){
   return '<div class="install-hint"><span class="ih-bell">'+U.ICON.bell+'</span><div class="ih-text"><strong>Ative as notificações</strong>'+
     'Receba no celular quando sua prestação for aprovada e os avisos da equipe. <button class="btn btn-primary btn-sm" data-push-enable="1" style="margin-top:8px;">Ativar notificações</button></div>'+
     '<button class="ih-close" data-push-dismiss="1" aria-label="Fechar aviso">'+U.ICON.x+'</button></div>';
+}
+var pushPromptChecked = false;
+function maybeAutoOpenPushPrompt(){
+  if(pushPromptChecked || pushStatus === 'checking') return;
+  pushPromptChecked = true;
+  if(pushStatus !== 'off') return;
+  var until = parseInt(igLS('cvUberPushSnooze')||'0', 10);
+  if(until && Date.now() < until) return;
+  setTimeout(function(){
+    if(document.getElementById('active-modal') || !document.querySelector('.app-shell') || pushStatus !== 'off') return;
+    openPushPrompt();
+  }, 1600);
+}
+function openPushPrompt(){
+  var admin = S.role === 'admin';
+  var itens = admin
+    ? ['Saiba na hora quando alguém enviar uma prestação pra aprovar', 'Receba os avisos e lembretes da equipe']
+    : ['Saiba na hora quando sua prestação for aprovada ou reprovada', 'Receba os lembretes de prazo, tipo "envie seus ubers até sexta"'];
+  openModal(
+    '<div class="pp-hero"><div class="pp-bell">'+U.ICON.bell+'<i></i></div></div>'+
+    '<h3 style="text-align:center;margin-top:4px;">Ative as notificações</h3>'+
+    '<p class="modal-sub" style="text-align:center;">Leva 2 segundos e você não perde mais nenhum prazo.</p>'+
+    '<div class="pp-demo"><img src="/icons/icon-192.png" alt=""><div><b>Visitas TAG</b><span>'+U.esc(firstName(S.me&&S.me.name)||'Oi')+', não esqueça de enviar seus ubers até sexta!</span></div><small>agora</small></div>'+
+    '<ul class="pp-list">'+itens.map(function(t){ return '<li>'+U.ICON.check+'<span>'+U.esc(t)+'</span></li>'; }).join('')+'</ul>'+
+    '<p class="ig-note" style="text-align:center;">Depois de tocar no botão, confirme em <b>Permitir</b>.</p>'+
+    '<div class="ig-foot"><button class="btn btn-ghost" data-pp-later="1">Agora não</button><button class="btn btn-primary" data-pp-go="1">Ativar notificações</button></div>',
+    function(ov){
+      ov.querySelector('[data-pp-later]').onclick = function(){ igLS('cvUberPushSnooze', String(Date.now()+2*86400000)); closeOverlays(); };
+      ov.querySelector('[data-pp-go]').onclick = function(){ closeOverlays(); ativarPush(); };
+    }
+  );
 }
 async function ativarPush(){
   if(isIOSDevice() && !isStandaloneApp()){
