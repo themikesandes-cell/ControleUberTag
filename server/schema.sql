@@ -95,3 +95,14 @@ CREATE INDEX IF NOT EXISTS idx_notificacoes_usuario ON notificacoes(usuario_id, 
 -- Foto de perfil (adicionado depois — ALTER idempotente)
 ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS foto_base64 TEXT;
 ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS foto_mime TEXT;
+
+-- Notificações push no celular (uma linha por aparelho/navegador que ativou)
+CREATE TABLE IF NOT EXISTS push_inscricoes (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  usuario_id UUID NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+  endpoint TEXT UNIQUE NOT NULL,
+  p256dh TEXT NOT NULL,
+  auth TEXT NOT NULL,
+  criado_em TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_push_usuario ON push_inscricoes(usuario_id);

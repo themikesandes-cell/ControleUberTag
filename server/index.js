@@ -27,6 +27,7 @@ async function start() {
   app.use('/api/despesas', visitasRoutes.comprovanteRouter(pool, requireAuth));
   app.use('/api/visitas', visitasRoutes.pagamentoComprovanteRouter(pool, requireAuth));
   app.use('/api/notificacoes', require('./routes/notificacoes')(pool, requireAuth));
+  app.use('/api/push', require('./routes/push')(pool, requireAuth, requireAdmin));
 
   // Frontend estático
   app.use(express.static(path.join(__dirname, '..', 'public')));

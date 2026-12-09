@@ -1,4 +1,5 @@
 const express = require('express');
+const push = require('../push');
 
 module.exports = function (pool, requireAuth, requireAdmin) {
   const router = express.Router();
@@ -8,13 +9,17 @@ module.exports = function (pool, requireAuth, requireAdmin) {
     return rows.map((r) => r.id);
   }
   async function notificar(usuarioIds, tipo, visitaId, mensagem) {
+    const ids = [];
     for (const uid of usuarioIds) {
       if (!uid) continue;
+      ids.push(uid);
       await pool.query(
         'INSERT INTO notificacoes (usuario_id, tipo, visita_id, mensagem) VALUES ($1,$2,$3,$4)',
         [uid, tipo, visitaId, mensagem]
       );
     }
+    // Também manda para o celular de quem ativou as notificações (não trava a resposta)
+    push.enviarPush(pool, ids, { title: 'Visitas TAG', body: mensagem, url: '/', tag: 'visita-' + visitaId }).catch(() => {});
   }
   async function getClienteNome(clienteId) {
     if (!clienteId) return 'cliente';

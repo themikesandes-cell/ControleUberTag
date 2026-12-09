@@ -238,6 +238,13 @@
 .ig-quick{margin:12px 0 2px;padding:10px 12px;border-radius:12px;background:var(--brand-soft,#e6f2ee);font-size:13px;display:flex;align-items:center;gap:10px;justify-content:space-between;}
 .ig-foot{display:flex;gap:8px;justify-content:space-between;margin-top:14px;flex-wrap:wrap;}
 .ig-foot .btn{flex:1;justify-content:center;}
+.ih-bell{width:42px;height:42px;border-radius:10px;flex:none;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;}
+.ih-bell svg{width:22px;height:22px;}
+.aviso-preview{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:16px;background:var(--paper);border:1px solid var(--line);}
+.aviso-preview img{width:34px;height:34px;border-radius:8px;flex:none;}
+.aviso-preview div{flex:1;min-width:0;font-size:13px;line-height:1.35;}
+.aviso-preview b{display:block;font-size:13px;}
+.aviso-preview small{font-size:11px;color:var(--ink-faint);}
 /* --- aviso "instale o app" --- */
 .install-hint{display:flex;align-items:center;gap:12px;max-width:1180px;width:calc(100% - 72px);margin:14px auto 0;padding:12px 14px;border-radius:14px;background:var(--surface,#fff);border:1px solid var(--line);box-shadow:var(--shadow-1,0 1px 3px rgba(0,0,0,.08));}
 .install-hint img{width:42px;height:42px;border-radius:10px;flex:none;}
@@ -1046,6 +1053,13 @@ async function desfazerAprovacao(uid, id){
   invalidateAdminCache();
 }
 
+/* ---------------- push ---------------- */
+async function getPushChave(){ return GET('/push/chave'); }
+async function inscreverPush(sub){ return POST('/push/inscrever', { subscription: sub }); }
+async function cancelarPush(endpoint){ return POST('/push/cancelar', { endpoint: endpoint }); }
+async function getAlcancePush(){ return GET('/push/alcance'); }
+async function enviarAviso(payload){ return POST('/push/aviso', payload); }
+
 /* ---------------- notificações ---------------- */
 async function getNotificacoes(){
   return GET('/notificacoes');
@@ -1081,6 +1095,7 @@ window.DATA = {
   getMinhasVisitas:getMinhasVisitas, getVisita:getVisita, criarVisita:criarVisita, atualizarVisita:atualizarVisita,
   getTodasVisitas:getTodasVisitas, invalidateAdminCache:invalidateAdminCache,
   aprovarVisita:aprovarVisita, reprovarVisita:reprovarVisita, desfazerAprovacao:desfazerAprovacao,
+  getPushChave:getPushChave, inscreverPush:inscreverPush, cancelarPush:cancelarPush, getAlcancePush:getAlcancePush, enviarAviso:enviarAviso,
   getNotificacoes:getNotificacoes, getContagemNotificacoes:getContagemNotificacoes,
   marcarNotificacaoLida:marcarNotificacaoLida, marcarTodasNotificacoesLidas:marcarTodasNotificacoesLidas,
   fetchComprovanteBlobUrl:fetchComprovanteBlobUrl,
@@ -1158,6 +1173,7 @@ function openSheet(items){
     else if(h==='__trocar-senha'){ openTrocarSenhaModal(); }
     else if(h==='__trocar-foto'){ openTrocarFotoModal(); }
     else if(h==='__install-guide'){ openInstallGuide(); }
+    else if(h==='__push'){ ativarPush(); }
     else if(h==='__toggle-xmas'){ D.setXmasOn(!D.isXmasOn()); renderApp(); }
     else { navigate('#/'+h); }
   });
@@ -1326,6 +1342,7 @@ function renderSidebar(activeHash){
     '<div><div class="who-name">'+U.esc(S.me.name||'Você')+'</div><div class="who-role">'+(S.role==='admin'?'Administrador(a)':'Colaborador(a)')+'</div></div></div>'+
     '<button class="nav-link" data-trocar-foto="1" style="margin-top:2px;">'+U.ICON.edit+'<span>Alterar foto</span></button>'+
     '<button class="nav-link" data-trocar-senha="1" style="margin-top:2px;">'+U.ICON.edit+'<span>Trocar senha</span></button>'+
+    '<button class="nav-link" data-push-enable="1">'+U.ICON.bell+'<span data-push-label>'+pushNavLabel()+'</span></button>'+
     (isStandaloneApp() ? '' : '<button class="nav-link" data-install-guide="1">'+U.ICON.phone+'<span>Instalar no celular</span></button>')+
     '<button class="nav-link" data-toggle-xmas="1">'+U.ICON.snow+'<span>'+(D.isXmasOn()?'Desligar tema natalino':'Ligar tema natalino')+'</span></button>'+
     '<button class="nav-link" data-logout="1">'+U.ICON.x+'<span>Sair</span></button>'+
@@ -1388,7 +1405,7 @@ function confirmLogout(){
     sub:'Você vai precisar do seu e-mail e senha para entrar de novo aqui.',
     confirmLabel:'Sair',
     danger:true,
-    onConfirm: function(){ closeOverlays(); D.logout(); }
+    onConfirm: async function(){ closeOverlays(); await desligarPushAoSair(); D.logout(); }
   });
 }
 function openTrocarSenhaModal(){
@@ -1614,6 +1631,152 @@ function bindAccessScreens(root){
 }
 
 /* ---------- render principal ---------- */
+
+/* ============ Notificações push ============ */
+var pushStatus = 'checking'; // unsupported | needs-install | denied | off | on
+function pushSupported(){ return ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window); }
+function b64ToUint8(b64){
+  var pad = '='.repeat((4 - b64.length % 4) % 4);
+  var raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+  var out = new Uint8Array(raw.length);
+  for(var i=0;i<raw.length;i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+async function refreshPushStatus(){
+  var before = pushStatus;
+  if(isIOSDevice() && !isStandaloneApp()) pushStatus = 'needs-install';
+  else if(!pushSupported()) pushStatus = 'unsupported';
+  else if(Notification.permission === 'denied') pushStatus = 'denied';
+  else {
+    try{
+      var reg = await navigator.serviceWorker.ready;
+      var sub = await reg.pushManager.getSubscription();
+      if(sub && Notification.permission === 'granted'){
+        pushStatus = 'on';
+        D.inscreverPush(sub.toJSON()).catch(function(){}); // garante que está ligada ao usuário logado
+      } else pushStatus = 'off';
+    }catch(_){ pushStatus = 'off'; }
+  }
+  if(before !== pushStatus) paintPushUi();
+}
+function pushNavLabel(){
+  return pushStatus==='on' ? 'Notificações ativadas' : 'Ativar notificações';
+}
+function paintPushUi(){
+  document.querySelectorAll('[data-push-label]').forEach(function(el){ el.textContent = pushNavLabel(); });
+  var slot = document.getElementById('push-hint-slot');
+  if(slot) slot.innerHTML = pushHintHtml();
+}
+function pushHintHtml(){
+  if(pushStatus !== 'off') return '';
+  if(igLS('cvUberPushHint') === 'off') return '';
+  return '<div class="install-hint"><span class="ih-bell">'+U.ICON.bell+'</span><div class="ih-text"><strong>Ative as notificações</strong>'+
+    'Receba no celular quando sua prestação for aprovada e os avisos da equipe. <button class="btn btn-primary btn-sm" data-push-enable="1" style="margin-top:8px;">Ativar notificações</button></div>'+
+    '<button class="ih-close" data-push-dismiss="1" aria-label="Fechar aviso">'+U.ICON.x+'</button></div>';
+}
+async function ativarPush(){
+  if(isIOSDevice() && !isStandaloneApp()){
+    confirmDialog({ title:'Primeiro instale o app', sub:'No iPhone, as notificações só funcionam com o Visitas TAG instalado na tela de início. Depois de instalar, abra pelo ícone e ative aqui.', confirmLabel:'Ver como instalar', onConfirm:function(){ closeOverlays(); openInstallGuide(); } });
+    return;
+  }
+  if(!pushSupported()){ toast('Este navegador não aceita notificações. Tente pelo Chrome ou instale o app.', true); return; }
+  if(pushStatus === 'on'){ openPushStatusModal(); return; }
+  try{
+    var perm = await Notification.requestPermission();
+    if(perm !== 'granted'){
+      pushStatus = perm === 'denied' ? 'denied' : 'off'; paintPushUi();
+      toast(perm === 'denied' ? 'As notificações foram bloqueadas. Libere nos ajustes do celular para este app.' : 'Tudo bem, você pode ativar depois.', perm === 'denied');
+      return;
+    }
+    var chave = await D.getPushChave();
+    if(!chave || !chave.ativo){ toast('As notificações ainda não estão configuradas no servidor.', true); return; }
+    var reg = await navigator.serviceWorker.ready;
+    var sub = await reg.pushManager.getSubscription();
+    if(!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey: b64ToUint8(chave.chavePublica) });
+    await D.inscreverPush(sub.toJSON());
+    pushStatus = 'on'; paintPushUi();
+    toast('Notificações ativadas neste aparelho!');
+  }catch(e){
+    toast('Não foi possível ativar as notificações: '+(e.message||e), true);
+  }
+}
+function openPushStatusModal(){
+  confirmDialog({
+    title:'Notificações ativadas',
+    sub:'Este aparelho recebe os avisos do Visitas TAG. Quer desativar?',
+    confirmLabel:'Desativar', danger:true,
+    onConfirm: async function(){
+      closeOverlays();
+      try{
+        var reg = await navigator.serviceWorker.ready;
+        var sub = await reg.pushManager.getSubscription();
+        if(sub){ await D.cancelarPush(sub.endpoint).catch(function(){}); await sub.unsubscribe(); }
+      }catch(_){}
+      pushStatus = 'off'; paintPushUi(); toast('Notificações desativadas neste aparelho.');
+    }
+  });
+}
+async function desligarPushAoSair(){
+  try{
+    if(!pushSupported()) return;
+    var reg = await navigator.serviceWorker.getRegistration();
+    var sub = reg && await reg.pushManager.getSubscription();
+    if(sub){ await D.cancelarPush(sub.endpoint).catch(function(){}); await sub.unsubscribe(); }
+  }catch(_){}
+}
+async function openAvisoModal(){
+  var alcance = null;
+  try{ alcance = await D.getAlcancePush(); }catch(_){}
+  function alcanceTxt(para){
+    if(!alcance) return '';
+    var a = para==='todos'
+      ? { u: alcance.colaborador.usuarios + alcance.admin.usuarios, p: alcance.colaborador.comPush + alcance.admin.comPush }
+      : { u: alcance.colaborador.usuarios, p: alcance.colaborador.comPush };
+    return '<b>'+a.u+'</b> pessoa'+(a.u===1?'':'s')+' recebe'+(a.u===1?'':'m')+' no sininho do app. <b>'+a.p+'</b> '+(a.p===1?'tem':'têm')+' as notificações do celular ativadas e recebe'+(a.p===1?'':'m')+' na hora.';
+  }
+  openModal(
+    '<h3>Enviar aviso para a equipe</h3><p class="modal-sub">Use <b>{nome}</b> para colocar o primeiro nome de cada pessoa.</p>'+
+    '<label class="field-label" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Mensagem</label>'+
+    '<textarea class="input" data-aviso-msg rows="3" maxlength="240" style="width:100%;resize:vertical;" placeholder="{nome}, não esqueça de enviar seus ubers até sexta!"></textarea>'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0 14px;"><button class="btn btn-ghost btn-sm" data-aviso-nome="1">+ inserir {nome}</button><span class="text-faint" style="font-size:12px;" data-aviso-count>0/240</span></div>'+
+    '<label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Para quem</label>'+
+    '<div class="ig-tabs" style="margin-bottom:12px;"><button class="ig-tab on" data-aviso-para="colaboradores">Colaboradores</button><button class="ig-tab" data-aviso-para="todos">Todos (inclui admins)</button></div>'+
+    '<div style="font-size:12.5px;color:var(--ink-faint);margin-bottom:6px;">Prévia</div>'+
+    '<div class="aviso-preview"><img src="/icons/icon-192.png" alt=""><div><b>Visitas TAG</b><span data-aviso-prev>{nome}, …</span></div><small>agora</small></div>'+
+    '<p class="ig-note" data-aviso-alcance style="margin-top:12px;">'+alcanceTxt('colaboradores')+'</p>'+
+    '<div class="modal-actions"><button class="btn btn-ghost" data-aviso-cancel="1">Cancelar</button><button class="btn btn-primary" data-aviso-send="1">Enviar aviso</button></div>',
+    function(ov){
+      var ta = ov.querySelector('[data-aviso-msg]'), para = 'colaboradores';
+      var exemplo = firstName(S.me && S.me.name) || 'Ana';
+      function upd(){
+        var t = ta.value.trim() || ta.placeholder;
+        ov.querySelector('[data-aviso-prev]').textContent = t.replace(/\{\s*nome\s*\}/gi, exemplo);
+        ov.querySelector('[data-aviso-count]').textContent = ta.value.length+'/240';
+      }
+      ta.addEventListener('input', upd); upd(); setTimeout(function(){ ta.focus(); }, 50);
+      ov.querySelector('[data-aviso-nome]').onclick = function(){
+        var a = ta.selectionStart||0, b = ta.selectionEnd||0;
+        ta.value = ta.value.slice(0,a)+'{nome}'+ta.value.slice(b); ta.focus(); ta.selectionStart = ta.selectionEnd = a+6; upd();
+      };
+      ov.querySelectorAll('[data-aviso-para]').forEach(function(b){ b.onclick = function(){
+        para = b.getAttribute('data-aviso-para');
+        ov.querySelectorAll('[data-aviso-para]').forEach(function(x){ x.classList.toggle('on', x===b); });
+        ov.querySelector('[data-aviso-alcance]').innerHTML = alcanceTxt(para);
+      }; });
+      ov.querySelector('[data-aviso-cancel]').onclick = closeOverlays;
+      ov.querySelector('[data-aviso-send]').onclick = async function(){
+        var msg = ta.value.trim();
+        if(!msg){ toast('Escreva a mensagem do aviso.', true); ta.focus(); return; }
+        var btn = this; btn.disabled = true; btn.textContent = 'Enviando…';
+        try{
+          var r = await D.enviarAviso({ mensagem: msg, para: para });
+          closeOverlays();
+          toast('Aviso enviado para '+r.pessoas+' pessoa'+(r.pessoas===1?'':'s')+(r.pushEnviados?' ('+r.pushEnviados+' no celular)':'')+'.');
+        }catch(e){ btn.disabled = false; btn.textContent = 'Enviar aviso'; toast(e.message||'Não foi possível enviar.', true); }
+      };
+    }
+  );
+}
 var deferredInstallPrompt = null;
 window.addEventListener('beforeinstallprompt', function(e){
   e.preventDefault(); deferredInstallPrompt = e;
@@ -1797,6 +1960,7 @@ async function renderApp(){
         renderTopbar()+
         D.xmasGarlandHtml()+D.xmasBannerHtml(S.me&&S.me.name)+
         installHintHtml()+
+        '<div id="push-hint-slot">'+pushHintHtml()+'</div>'+
         '<div class="content" id="page-content"></div>'+
         renderBottomNav(hash)+
       '</div>'+
@@ -1826,11 +1990,18 @@ async function renderApp(){
   var guideBtn = root.querySelector('[data-install-guide]');
   if(guideBtn) guideBtn.onclick = function(){ openInstallGuide(); };
   maybeAutoOpenInstallGuide();
+  root.querySelectorAll('[data-push-enable]').forEach(function(b){ b.onclick = function(){ ativarPush(); }; });
+  root.addEventListener('click', function(e){
+    if(e.target.closest('#push-hint-slot [data-push-enable]')){ ativarPush(); }
+    if(e.target.closest('[data-push-dismiss]')){ igLS('cvUberPushHint','off'); var sl=document.getElementById('push-hint-slot'); if(sl) sl.innerHTML=''; }
+  });
+  refreshPushStatus();
   var accountBtn = root.querySelector('[data-account-menu]');
   if(accountBtn) accountBtn.onclick = function(){
     openSheet([
       {hash:'__trocar-foto', label:'Alterar foto', icon:'edit'},
       {hash:'__trocar-senha', label:'Trocar senha', icon:'edit'},
+      {hash:'__push', label:pushNavLabel(), icon:'bell'},
       (isStandaloneApp() ? null : {hash:'__install-guide', label:'Instalar no celular', icon:'phone'}),
       {hash:'__toggle-xmas', label:(D.isXmasOn()?'Desligar tema natalino':'Ligar tema natalino'), icon:'snow'},
       {hash:'__logout', label:'Sair', icon:'x'}
@@ -1855,7 +2026,7 @@ window.SHELL = {
   avatarHtml: avatarHtml, statusBadge: statusBadge, firstName: firstName,
   openModal: openModal, closeOverlays: closeOverlays, confirmDialog: confirmDialog,
   fileToAttachment: fileToAttachment, viewAttachmentLarge: viewAttachmentLarge,
-  toast: toast, initials: initials
+  toast: toast, initials: initials, openAvisoModal: openAvisoModal
 };
 })();
 
@@ -2447,7 +2618,7 @@ async function pageAdminDashboard(container){
   }
 
   container.innerHTML =
-    '<div class="page-head"><div><h1>Painel administrativo</h1><p>Visão geral de '+H.mesLabel(mk)+'</p></div></div>'+
+    '<div class="page-head"><div><h1>Painel administrativo</h1><p>Visão geral de '+H.mesLabel(mk)+'</p></div><button class="btn btn-primary" data-act="enviar-aviso">'+U.ICON.bell+'Enviar aviso</button></div>'+
     '<div class="stat-grid">'+
       H.statCard('Visitas no mês', doMes.length)+
       H.statCard('Total de gastos', 'R$ '+U.fmtBRL(totalGasto))+
@@ -2457,6 +2628,8 @@ async function pageAdminDashboard(container){
     '</div>'+
     tableSection('Prestações pendentes de aprovação', pendentes, 'Tudo em dia', 'Não há prestações aguardando aprovação no momento.');
   H.bindCommon(container);
+  var avisoBtn = container.querySelector('[data-act="enviar-aviso"]');
+  if(avisoBtn) avisoBtn.onclick = function(){ SH.openAvisoModal(); };
 }
 
 /* =========================================================
