@@ -27,6 +27,16 @@ module.exports = function (pool, requireAuth, requireAdmin) {
     res.json({ ok: true });
   });
 
+  // Teste: manda um push só para os aparelhos do próprio usuário
+  router.post('/teste', requireAuth, async (req, res) => {
+    const primeiro = String(req.user.nome || '').trim().split(/\s+/)[0] || '';
+    const r = await push.enviarPush(pool, [req.user.id], {
+      title: 'Visitas TAG', body: (primeiro ? primeiro + ', ' : '') + 'as notificações estão funcionando! 🎉', url: '/', tag: 'teste'
+    });
+    const c = await pool.query('SELECT COUNT(*)::int AS c FROM push_inscricoes WHERE usuario_id = $1', [req.user.id]);
+    res.json({ ok: true, aparelhos: c.rows[0].c, enviados: r.enviados });
+  });
+
   // Quantas pessoas ativaram as notificações (para o admin saber o alcance)
   router.get('/alcance', requireAuth, requireAdmin, async (req, res) => {
     const { rows } = await pool.query(

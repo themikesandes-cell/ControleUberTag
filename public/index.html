@@ -1073,6 +1073,7 @@ async function inscreverPush(sub){ return POST('/push/inscrever', { subscription
 async function cancelarPush(endpoint){ return POST('/push/cancelar', { endpoint: endpoint }); }
 async function getAlcancePush(){ return GET('/push/alcance'); }
 async function enviarAviso(payload){ return POST('/push/aviso', payload); }
+async function testarPush(){ return POST('/push/teste'); }
 
 /* ---------------- notificações ---------------- */
 async function getNotificacoes(){
@@ -1109,7 +1110,7 @@ window.DATA = {
   getMinhasVisitas:getMinhasVisitas, getVisita:getVisita, criarVisita:criarVisita, atualizarVisita:atualizarVisita,
   getTodasVisitas:getTodasVisitas, invalidateAdminCache:invalidateAdminCache,
   aprovarVisita:aprovarVisita, reprovarVisita:reprovarVisita, desfazerAprovacao:desfazerAprovacao,
-  getPushChave:getPushChave, inscreverPush:inscreverPush, cancelarPush:cancelarPush, getAlcancePush:getAlcancePush, enviarAviso:enviarAviso,
+  getPushChave:getPushChave, inscreverPush:inscreverPush, cancelarPush:cancelarPush, getAlcancePush:getAlcancePush, enviarAviso:enviarAviso, testarPush:testarPush,
   getNotificacoes:getNotificacoes, getContagemNotificacoes:getContagemNotificacoes,
   marcarNotificacaoLida:marcarNotificacaoLida, marcarTodasNotificacoesLidas:marcarTodasNotificacoesLidas,
   fetchComprovanteBlobUrl:fetchComprovanteBlobUrl,
@@ -1741,15 +1742,30 @@ async function ativarPush(){
     if(!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey: b64ToUint8(chave.chavePublica) });
     await D.inscreverPush(sub.toJSON());
     pushStatus = 'on'; paintPushUi();
-    toast('Notificações ativadas neste aparelho!');
+    toast('Notificações ativadas neste aparelho! Enviando um teste…');
+    setTimeout(function(){ D.testarPush().catch(function(){}); }, 1500);
   }catch(e){
-    toast('Não foi possível ativar as notificações: '+(e.message||e), true);
+    console.error('ativarPush', e);
+    toast('Não foi possível ativar as notificações: '+(e && (e.message||e.name) || e), true);
   }
 }
 function openPushStatusModal(){
+  openModal(
+    '<h3>Notificações ativadas</h3><p class="modal-sub">Este aparelho recebe os avisos do Visitas TAG.</p>'+
+    '<div class="modal-actions"><button class="btn btn-ghost" data-ps-off="1">Desativar</button><button class="btn btn-primary" data-ps-test="1">Enviar teste pra mim</button></div>',
+    function(ov){
+      ov.querySelector('[data-ps-test]').onclick = async function(){
+        try{ var r = await D.testarPush(); closeOverlays(); toast(r.enviados ? 'Teste enviado! Deve chegar em alguns segundos.' : 'Nenhum aparelho seu recebeu. Tente desativar e ativar de novo.', !r.enviados); }
+        catch(e){ toast(e.message||'Falha no teste.', true); }
+      };
+      ov.querySelector('[data-ps-off]').onclick = function(){ desativarPushAqui(); };
+    }
+  );
+}
+function desativarPushAqui(){
   confirmDialog({
-    title:'Notificações ativadas',
-    sub:'Este aparelho recebe os avisos do Visitas TAG. Quer desativar?',
+    title:'Desativar notificações?',
+    sub:'Este aparelho para de receber os avisos do Visitas TAG.',
     confirmLabel:'Desativar', danger:true,
     onConfirm: async function(){
       closeOverlays();
